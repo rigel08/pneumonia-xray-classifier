@@ -1,0 +1,13 @@
+Device: mps
+Train: 1214 normal, 3494 pneumonia -> pos_weight 0.347
+Epoch  1/10 | train loss 0.1104 AUC 0.9717 | val loss 0.1637 AUC 0.9901 | 62s  <- saved
+Epoch  2/10 | train loss 0.0749 AUC 0.9869 | val loss 0.0588 AUC 0.9947 | 64s  <- saved
+Epoch  3/10 | train loss 0.0579 AUC 0.9919 | val loss 0.0599 AUC 0.9918 | 77s
+Epoch  4/10 | train loss 0.0594 AUC 0.9919 | val loss 0.1030 AUC 0.9948 | 77s  <- saved
+Epoch  5/10 | train loss 0.0487 AUC 0.9943 | val loss 0.0632 AUC 0.9963 | 70s  <- saved
+Epoch  6/10 | train loss 0.0446 AUC 0.9953 | val loss 0.0651 AUC 0.9932 | 72s
+Epoch  7/10 | train loss 0.0359 AUC 0.9968 | val loss 0.0377 AUC 0.9964 | 69s  <- saved
+Epoch  8/10 | train loss 0.0395 AUC 0.9961 | val loss 0.0534 AUC 0.9948 | 66s
+Epoch  9/10 | train loss 0.0360 AUC 0.9968 | val loss 0.0514 AUC 0.9952 | 58s
+Epoch 10/10 | train loss 0.0407 AUC 0.9959 | val loss 0.0487 AUC 0.9960 | 56s
+Best validation AUC: 0.9964

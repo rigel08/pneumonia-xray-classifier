@@ -1,0 +1,65 @@
+{
+  "run_name": "resnet18_seed0",
+  "arch": "resnet18",
+  "seed": 0,
+  "pretrained": true,
+  "class_weight": true,
+  "image_size": 224,
+  "best_epoch": 8,
+  "target_sensitivity": 0.95,
+  "val_auc": 0.9991240597924402,
+  "test_auc": 0.9935568704799473,
+  "val_at_chosen_threshold": {
+    "threshold": 0.9735032320022583,
+    "sensitivity": 0.9511568123393316,
+    "specificity": 0.9925925925925926,
+    "ppv": 0.9973045822102425,
+    "npv": 0.8758169934640523,
+    "f1": 0.9736842105263158,
+    "accuracy": 0.9618320610687023,
+    "tp": 370,
+    "tn": 134,
+    "fp": 1,
+    "fn": 19
+  },
+  "test_at_default_threshold": {
+    "threshold": 0.5,
+    "sensitivity": 0.9948717948717949,
+    "specificity": 0.8290598290598291,
+    "ppv": 0.9065420560747663,
+    "npv": 0.9897959183673469,
+    "f1": 0.9486552567237163,
+    "accuracy": 0.9326923076923077,
+    "tp": 388,
+    "tn": 194,
+    "fp": 40,
+    "fn": 2
+  },
+  "test_at_chosen_threshold": {
+    "threshold": 0.9735032320022583,
+    "sensitivity": 0.9846153846153847,
+    "specificity": 0.9358974358974359,
+    "ppv": 0.9624060150375939,
+    "npv": 0.9733333333333334,
+    "f1": 0.973384030418251,
+    "accuracy": 0.9663461538461539,
+    "tp": 384,
+    "tn": 219,
+    "fp": 15,
+    "fn": 6
+  },
+  "test_ci95_at_chosen_threshold": {
+    "auc": [
+      0.9882161052420133,
+      0.997701915829705
+    ],
+    "sensitivity": [
+      0.97150074019245,
+      0.9950498105366092
+    ],
+    "specificity": [
+      0.9058810340279609,
+      0.966804979253112
+    ]
+  }
+}

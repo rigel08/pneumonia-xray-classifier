@@ -1,0 +1,9 @@
+# Gradio itself is installed by the Space from sdk_version in README.md.
+# Newest version listed on the ZeroGPU documentation page (checked 30 November 2026).
+torch==2.13.0
+torchvision
+medmnist==3.0.2
+numpy
+pandas
+matplotlib
+pillow

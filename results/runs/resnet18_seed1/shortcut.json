@@ -1,0 +1,32 @@
+{
+  "masking": {
+    "base": {
+      "auc": 0.9924611001534079,
+      "sensitivity": 0.9743589743589743,
+      "specificity": 0.9358974358974359,
+      "decisions_changed": 0.0
+    },
+    "border": {
+      "auc": 0.9445649791803636,
+      "sensitivity": 1.0,
+      "specificity": 0.36324786324786323,
+      "decisions_changed": 0.23076923076923078
+    },
+    "center": {
+      "auc": 0.9549419241726934,
+      "sensitivity": 0.9974358974358974,
+      "specificity": 0.29914529914529914,
+      "decisions_changed": 0.2532051282051282
+    }
+  },
+  "border_area_fraction": 0.4897959183673469,
+  "gradcam_border_share_mean": {
+    "pneumonia images": 0.37420371174812317,
+    "normal images": 0.4927464723587036
+  },
+  "gradcam_border_share_above_half": 0.1858974358974359,
+  "occlusion_border_share_of_positive_drop": {
+    "true positives": 0.1411302089691162,
+    "true negatives": null
+  }
+}

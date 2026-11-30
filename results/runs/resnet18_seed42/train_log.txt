@@ -1,0 +1,14 @@
+Matplotlib is building the font cache; this may take a moment.
+Device: mps
+Train: 1214 normal, 3494 pneumonia -> pos_weight 0.347
+Epoch  1/10 | train loss 0.0703 AUC 0.9890 | val loss 0.0409 AUC 0.9967 | 53s  <- saved
+Epoch  2/10 | train loss 0.0380 AUC 0.9963 | val loss 0.0388 AUC 0.9977 | 50s  <- saved
+Epoch  3/10 | train loss 0.0251 AUC 0.9985 | val loss 0.0364 AUC 0.9977 | 50s
+Epoch  4/10 | train loss 0.0257 AUC 0.9984 | val loss 0.0372 AUC 0.9985 | 50s  <- saved
+Epoch  5/10 | train loss 0.0228 AUC 0.9987 | val loss 0.0688 AUC 0.9975 | 56s
+Epoch  6/10 | train loss 0.0236 AUC 0.9986 | val loss 0.0345 AUC 0.9977 | 60s
+Epoch  7/10 | train loss 0.0102 AUC 0.9998 | val loss 0.0343 AUC 0.9981 | 56s
+Epoch  8/10 | train loss 0.0133 AUC 0.9994 | val loss 0.0231 AUC 0.9989 | 66s  <- saved
+Epoch  9/10 | train loss 0.0076 AUC 0.9998 | val loss 0.0240 AUC 0.9987 | 59s
+Epoch 10/10 | train loss 0.0136 AUC 0.9995 | val loss 0.0632 AUC 0.9986 | 59s
+Best validation AUC: 0.9989
