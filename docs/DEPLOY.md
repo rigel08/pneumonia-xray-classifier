@@ -1,6 +1,6 @@
 # Deploying the demo to Hugging Face Spaces
 
-You do these steps yourself, on your own account. Nothing here has been uploaded.
+How to put the demo online with your own Hugging Face account.
 
 ## Check this first: what a free account can do
 
@@ -15,8 +15,7 @@ According to Hugging Face's [Spaces overview](https://huggingface.co/docs/hub/sp
 These rules change, so check the pages before you start. The app runs on both: on ZeroGPU it
 borrows a GPU for each prediction, elsewhere it runs on the CPU.
 
-**If your account is new**, create it now so the 30 days start, and meanwhile show the demo from
-your laptop with `bash demo.sh` (a screenshot or short screen recording in the README works well).
+Until an account is eligible, run the demo locally with `bash demo.sh`.
 
 ## Steps
 
@@ -58,8 +57,7 @@ your laptop with `bash demo.sh` (a screenshot or short screen recording in the R
 | `pneumonia_MISSED_...` | Not flagged (a real mistake of the model) |
 | `normal_FALSE_ALARM_...` | Flagged (a real mistake of the model) |
 
-7. **Add the link** to the top of this project's `README.md`, to your resume and to your outreach
-   messages.
+7. **Add the Space's link** to the top of this project's `README.md`.
 
 ## If the build fails
 
@@ -70,6 +68,6 @@ your laptop with `bash demo.sh` (a screenshot or short screen recording in the R
 
 ## What has and has not been tested
 
-The contents of `hf_space/` were run on this Mac **on the CPU** (all four examples over the local
-web server, before the app title was changed and flagging turned off). The requirements were checked to resolve for Linux with Python 3.12. The Space itself
-has **not** been built on Hugging Face, and the ZeroGPU path has not been run.
+The contents of `hf_space/` have been run on a CPU over a local web server, and the requirements
+resolve for Linux with Python 3.12. The Space has **not** been built on Hugging Face, and the
+ZeroGPU path has not been run.

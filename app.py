@@ -2,7 +2,7 @@
 
     python app.py      # then open the local URL it prints
 
-The same file runs locally and on Hugging Face Spaces (see DEPLOY.md). It works on CPU.
+The same file runs locally and on Hugging Face Spaces (see docs/DEPLOY.md). It works on CPU.
 
 RESEARCH DEMO ONLY - not a medical device and not for clinical use.
 """

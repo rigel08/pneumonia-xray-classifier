@@ -4,7 +4,7 @@
 
 It first refreshes weights/model.pt (a 16-bit export of the main model, half the size) and
 examples/ (test images), which are committed so the demo runs from a fresh clone.
-hf_space/ then contains exactly the files to upload (see DEPLOY.md): the app, the few source
+hf_space/ then contains exactly the files to upload (see docs/DEPLOY.md): the app, the few source
 modules it imports, the weights, the examples, requirements.txt and the Space's README.
 
 Before writing, it checks on all 624 test images that the 16-bit weights make the same
