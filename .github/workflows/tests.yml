@@ -11,7 +11,8 @@ jobs:
           python-version: "3.11"
       - name: Install CPU-only PyTorch and the project's dependencies
         run: |
-          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-          pip install medmnist scikit-learn pandas matplotlib pytest
-      - name: Run unit tests (no data download, no pretrained weights)
+          pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+          # same pinned versions as requirements.txt, without the demo and notebook tools
+          grep -E "^(medmnist|scikit-learn|numpy|pandas|matplotlib|pytest)==" requirements.txt | xargs pip install
+      - name: Run unit tests (no data download)
         run: pytest -q
