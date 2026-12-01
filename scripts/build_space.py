@@ -2,9 +2,10 @@
 
     python scripts/build_space.py
 
-hf_space/ then contains exactly the files to upload (see DEPLOY.md):
-the app, the few source modules it imports, a 16-bit export of the main model (half the size),
-example test images, requirements.txt and the Space's README.
+It first refreshes weights/model.pt (a 16-bit export of the main model, half the size) and
+examples/ (test images), which are committed so the demo runs from a fresh clone.
+hf_space/ then contains exactly the files to upload (see DEPLOY.md): the app, the few source
+modules it imports, the weights, the examples, requirements.txt and the Space's README.
 
 Before writing, it checks on all 624 test images that the 16-bit weights make the same
 decisions as the original checkpoint.
@@ -63,19 +64,25 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)  # only ever contains files this script generates
     (OUT / "src").mkdir(parents=True)
-    (OUT / "examples").mkdir()
     shutil.copy(ROOT / "app.py", OUT / "app.py")
     for name in SOURCES:
         shutil.copy(ROOT / "src" / name, OUT / "src" / name)
     for name in ["README.md", "requirements.txt"]:
         shutil.copy(ROOT / "deploy" / name, OUT / name)
-    torch.save(export, OUT / "model.pt")
+    (ROOT / "weights").mkdir(exist_ok=True)
+    torch.save(export, ROOT / "weights/model.pt")
 
     # One example from each confusion-matrix cell, including both kinds of mistake.
     predictions = pd.read_csv(ROOT / f"results/runs/{RUN}/test_predictions.csv")
     images = get_dataset("test", size=size, transform=None)
+    examples = ROOT / "examples"
+    examples.mkdir(exist_ok=True)
+    for old in examples.glob("*.png"):
+        old.unlink()
     for group, index in pick_examples(predictions, threshold, per_group=1):
-        images[index][0].save(OUT / "examples" / f"{EXAMPLE_NAMES[group]}_test{index}.png")
+        images[index][0].save(examples / f"{EXAMPLE_NAMES[group]}_test{index}.png")
+    shutil.copy(ROOT / "weights/model.pt", OUT / "model.pt")
+    shutil.copytree(examples, OUT / "examples")
 
     for path in sorted(p for p in OUT.rglob("*") if p.is_file()):
         print(f"  {path.relative_to(OUT)}  {path.stat().st_size / 1e6:.2f} MB")

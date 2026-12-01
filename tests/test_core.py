@@ -1,7 +1,9 @@
-"""Fast unit tests: no dataset download, no pretrained weights, CPU only.
+"""Fast unit tests: no dataset download, CPU only.
 
     pytest -q
 """
+from pathlib import Path
+
 import numpy as np
 import pytest
 import torch
@@ -102,3 +104,25 @@ def test_border_and_center_masks_cover_equal_area():
     center = center_mask(224, border.sum())
     assert abs(int(center.sum()) - int(border.sum())) < 2 * 224  # within one row of pixels
     assert not (border & center).any()  # the two regions do not overlap
+
+
+# ---------- the committed demo model ----------
+ROOT = Path(__file__).resolve().parents[1]
+# file name prefix -> should the model flag it? (two of these are the model's known mistakes)
+EXPECTED_FLAGS = {"pneumonia_caught": True, "normal_cleared": False,
+                  "pneumonia_MISSED": False, "normal_FALSE_ALARM": True}
+
+
+def test_committed_weights_reproduce_the_example_decisions():
+    export = torch.load(ROOT / "weights/model.pt", map_location="cpu")
+    model = build_model(export["arch"], pretrained=False)
+    model.load_state_dict(export["model_state"])
+    model.eval()
+    transform = get_transforms(train=False)
+    files = sorted((ROOT / "examples").glob("*.png"))
+    assert len(files) == len(EXPECTED_FLAGS)
+    for path in files:
+        expected = next(v for k, v in EXPECTED_FLAGS.items() if path.name.startswith(k))
+        with torch.no_grad():
+            prob = torch.sigmoid(model(transform(Image.open(path)).unsqueeze(0))).item()
+        assert (prob >= export["threshold"]) == expected, f"{path.name}: {prob:.3f}"

@@ -31,13 +31,16 @@ RUN = "resnet18_seed42"  # the main model; see results/summary.md for the others
 
 
 def load_demo_model():
-    """Returns (checkpoint dict including the decision threshold).
-    On a Space: model.pt, a small export made by scripts/build_space.py.
-    In the repo: the training checkpoint plus the threshold saved by evaluate.py."""
-    exported = ROOT / "model.pt"
-    if exported.exists():
-        return torch.load(exported, map_location="cpu")
-    checkpoint = torch.load(ROOT / f"checkpoints/{RUN}.pt", map_location="cpu")
+    """Returns a checkpoint dict that includes the decision threshold. First match wins:
+    1. model.pt          on a Hugging Face Space (copied there by scripts/build_space.py)
+    2. checkpoints/      your own training run, with the threshold saved by evaluate.py
+    3. weights/model.pt  the 16-bit export committed to the repo, so a fresh clone just works"""
+    trained = ROOT / f"checkpoints/{RUN}.pt"
+    if (ROOT / "model.pt").exists():
+        return torch.load(ROOT / "model.pt", map_location="cpu")
+    if not trained.exists():
+        return torch.load(ROOT / "weights/model.pt", map_location="cpu")
+    checkpoint = torch.load(trained, map_location="cpu")
     metrics = json.loads((ROOT / f"results/runs/{RUN}/metrics.json").read_text())
     checkpoint["threshold"] = metrics["test_at_chosen_threshold"]["threshold"]
     return checkpoint
@@ -76,7 +79,8 @@ demo = gr.Interface(
     outputs=[gr.Textbox(label="Model output"), gr.Image(label="Grad-CAM: where the model looked")],
     examples=examples or None,
     cache_examples=False,
-    title="Paediatric chest X-ray pneumonia classifier (ResNet18)",
+    flagging_mode="never",  # do not save visitors' uploaded images to disk
+    title="ShortcutCheck: paediatric chest X-ray pneumonia classifier",
     description=(
         "**Research demo. Not for clinical use.** Trained on PneumoniaMNIST: children aged 1 to 5 from one "
         "hospital. It has not been tested anywhere else, and it will give an answer for any picture, "

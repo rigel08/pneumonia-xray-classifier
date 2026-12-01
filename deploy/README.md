@@ -10,7 +10,7 @@ app_file: app.py
 pinned: false
 ---
 
-# Paediatric chest X-ray pneumonia classifier (research demo)
+# ShortcutCheck: paediatric chest X-ray pneumonia classifier (research demo)
 
 > **Not for clinical use.** Not a medical device. Do not upload images of real patients.
 
