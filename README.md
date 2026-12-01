@@ -1,18 +1,41 @@
-# Paediatric chest X-ray pneumonia classifier
+# ShortcutCheck
 
+**A 0.991-AUC child pneumonia detector, stress-tested: some heatmaps land on ECG electrode stickers,
+and hiding the image border wrecks its specificity.**
 
-A transfer-learning model (ImageNet-pretrained ResNet18, PyTorch) that flags pneumonia on
-paediatric chest X-rays, evaluated the way a clinical model should be: a decision threshold chosen
-for **sensitivity**, **five random seeds**, **ablations**, confidence intervals, **Grad-CAM**, and
-**shortcut tests** that check whether the model leans on the image borders.
+![Left: test AUC across five seeds and four ablations. Right: specificity falls from about 0.93 to 0.11-0.36 in every seed when the image border is greyed out.](results/headline.png)
+
+A paediatric chest X-ray pneumonia classifier (PyTorch, ImageNet-pretrained ResNet18) built to
+answer a harder question than "how accurate is it?": **what is it actually relying on?**
+
+| Mean of 5 seeds, 624 held-out test images | |
+|---|---:|
+| ROC-AUC | **0.991** (SD 0.002) |
+| Sensitivity | **0.981** |
+| Specificity | **0.932** |
+| Specificity with the image border greyed out | **0.11 to 0.36** |
+
+**What this shows, and what it does not.** On a few confident cases Grad-CAM lights up ECG electrode
+stickers. Sicker children are more likely to wear monitoring leads, so this is a plausible
+**shortcut**. It is a suspicion, not a proven fact: averaged over all test images the heatmaps and
+small-patch occlusion mostly point to the central lung region, no electrode labels exist to measure
+the link, and greying the *centre* also collapses specificity in some seeds. What is established is
+that the models are **fragile** to what happens around the lungs. [Details](#does-the-model-use-shortcuts).
 
 > **Not for clinical use.** A research and learning project, not a medical device.
 > See the [model card](MODEL_CARD.md).
 
-**Headline (mean of 5 seeds, 624 held-out test images):** ROC-AUC **0.991** (SD 0.002),
-sensitivity **0.981**, specificity **0.932**.
+## Demo
 
-![Grad-CAM examples](results/runs/resnet18_seed42/gradcam.png)
+```bash
+bash demo.sh
+```
+
+Needs Python 3.11+. The first run creates `.venv` and installs the requirements; the model weights
+and four example X-rays are in the repo, so no training or data download is needed. Pick an example
+or upload an image, and you get the decision, the score and a Grad-CAM overlay.
+
+![The demo flagging a pneumonia X-ray, with Grad-CAM heat over the electrode stickers](docs/demo.png)
 
 ## The problem
 
@@ -121,6 +144,8 @@ The main setting's five seeds span AUC 0.9885 to 0.9936. Read the table against 
 
 ### Does the model use shortcuts?
 
+![Grad-CAM examples: the most confident case from each confusion-matrix cell](results/runs/resnet18_seed42/gradcam.png)
+
 Grad-CAM on a few confident cases shows heat on **ECG electrodes** and image corners. Because a
 handful of images proves nothing, `src/shortcut.py` tests all 624 test images with all five seeds.
 The border is the outer 32 pixels (49% of the area); the centre mask is a square of the same area.
@@ -171,7 +196,7 @@ temperature scaling; repeat ablations over several seeds.
 ## How to run
 
 ```bash
-git clone <your-repo-url> && cd pneumonia-xray-classifier
+git clone https://github.com/rigel08/pneumonia-xray-classifier.git && cd pneumonia-xray-classifier
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
@@ -182,7 +207,8 @@ python -m src.shortcut               # occlusion and masking tests
 bash run_experiments.sh              # everything: all seeds and ablations (hours on an 8 GB M2)
 pytest -q                            # unit tests
 jupyter notebook notebooks/walkthrough.ipynb
-python app.py                        # local Gradio demo
+bash demo.sh                         # local Gradio demo
+python scripts/make_figure.py        # headline figure
 ```
 
 To put the demo online with Hugging Face Spaces, follow [DEPLOY.md](DEPLOY.md).
@@ -204,7 +230,10 @@ src/gradcam.py      Grad-CAM from scratch
 src/shortcut.py     occlusion, masking and Grad-CAM border tests
 src/summarize.py    collects all runs into results/summary.md
 app.py              Gradio demo (local and Hugging Face Spaces)
-scripts/            build_space.py: assembles the upload folder for the demo
+scripts/            build_space.py (demo weights, examples, upload folder), make_figure.py
+weights/            16-bit export of the main model (22 MB), used by the demo
+examples/           four test X-rays for the demo (CC BY 4.0)
+docs/               demo screenshot
 deploy/             the Space's README and requirements
 tests/              unit tests (run in GitHub Actions)
 notebooks/          walkthrough with outputs
@@ -212,6 +241,7 @@ results/runs/       one folder per training run: metrics, plots, log
 MODEL_CARD.md       intended use, performance, risks
 LEARN.md            guided tour of the code
 INTERVIEW.md        questions and answers about the project
+DECISIONS.md        judgement calls made while polishing the project
 ```
 
 ## References

@@ -7,3 +7,4 @@ __pycache__/
 .gradio/
 .pytest_cache/
 hf_space/
+RESUME.md

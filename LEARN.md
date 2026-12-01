@@ -197,10 +197,11 @@ from `metrics.json`, so the demo uses the same operating point as the README.
 
 ## 9. `tests/` and CI
 
-`pytest -q` runs 11 fast tests with no data download and no pretrained weights: hand-counted
+`pytest -q` runs 12 tests with no data download. One loads the committed demo weights and checks
+the decision on each example X-ray; the others need no weights: hand-counted
 confusion-matrix metrics, the threshold rule, bootstrap intervals bracketing the estimate,
 transform shapes, model output shapes, Grad-CAM heatmap shape and range, and the mask areas.
-`.github/workflows/tests.yml` runs them on every push once the repo is on GitHub. The threshold test found a real bug,
+`.github/workflows/tests.yml` runs them on every push. The threshold test found a real bug,
 described in section 4.
 
 ---

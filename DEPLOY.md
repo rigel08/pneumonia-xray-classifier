@@ -16,7 +16,7 @@ These rules change, so check the pages before you start. The app runs on both: o
 borrows a GPU for each prediction, elsewhere it runs on the CPU.
 
 **If your account is new**, create it now so the 30 days start, and meanwhile show the demo from
-your laptop with `python app.py` (a screenshot or short screen recording in the README works well).
+your laptop with `bash demo.sh` (a screenshot or short screen recording in the README works well).
 
 ## Steps
 
@@ -71,5 +71,5 @@ your laptop with `python app.py` (a screenshot or short screen recording in the 
 ## What has and has not been tested
 
 The contents of `hf_space/` were run on this Mac **on the CPU** (all four examples over the local
-web server). The requirements were checked to resolve for Linux with Python 3.12. The Space itself
+web server, before the app title was changed and flagging turned off). The requirements were checked to resolve for Linux with Python 3.12. The Space itself
 has **not** been built on Hugging Face, and the ZeroGPU path has not been run.

@@ -1,4 +1,4 @@
-# Model card: paediatric chest X-ray pneumonia classifier
+# Model card: ShortcutCheck, a paediatric chest X-ray pneumonia classifier
 
 ## Model
 
