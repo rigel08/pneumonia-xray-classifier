@@ -7,6 +7,8 @@ and hiding the image border wrecks its specificity.**
 
 ![Left: test AUC across five seeds and four ablations. Right: specificity falls from about 0.93 to 0.11-0.36 in every seed when the image border is greyed out.](results/headline.png)
 
+![Demo: click an example X-ray, get the pneumonia flag and a Grad-CAM heatmap](assets/demo.gif)
+
 A paediatric chest X-ray pneumonia classifier (PyTorch, ImageNet-pretrained ResNet18) built to
 answer a harder question than "how accurate is it?": **what is it actually relying on?**
 
