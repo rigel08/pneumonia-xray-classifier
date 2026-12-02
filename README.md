@@ -2,6 +2,8 @@
 
 [![tests](https://github.com/rigel08/pneumonia-xray-classifier/actions/workflows/tests.yml/badge.svg)](https://github.com/rigel08/pneumonia-xray-classifier/actions/workflows/tests.yml)
 
+**[▶ Try it live](https://rigel08.github.io/portfolio-site/demos/pneumonia/)**: the classifier runs in your browser, so no X-ray is uploaded. Includes the one-click border-greying test.
+
 **A 0.991-AUC child pneumonia detector, stress-tested: some heatmaps land on ECG electrode stickers,
 and hiding the image border wrecks its specificity.**
 
